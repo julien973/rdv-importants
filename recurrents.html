@@ -195,7 +195,7 @@ body.locked .page, body.locked .botbar { visibility: hidden; }
 <meta name="theme-color" content="#05070f">
 <style id="theme-2026">
 /* ===== Thème 2026 — nuit futuriste ciel / violet (apparence uniquement) ===== */
-:root{color-scheme:dark}
+:root{color-scheme:dark}html:has(body.day){color-scheme:light}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
 body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:clip}
 ::selection{background:rgba(56,189,248,.35);color:#fff}
@@ -323,7 +323,7 @@ body.day .kpi .value{background:linear-gradient(120deg,#0284c7,#7c3aed);
     <div class="gate-err" id="gate-err">❌ <span data-fr="Mot de passe incorrect" data-en="Wrong password">Mot de passe incorrect</span></div>
   </div>
 </div>
-<script>try{if(localStorage.getItem("rdv-theme")==="day"||localStorage.getItem("rec-theme")==="day")document.body.className="day locked";}catch(e){}</script>
+<script>try{var t=localStorage.getItem("rdv-theme"),t2=localStorage.getItem("rec-theme");if(t==="day"||t2==="day"||(t!=="night"&&t2!=="night"&&window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches))document.body.className="day locked";}catch(e){}</script>
 <div class="orbs" aria-hidden="true"><i class="o1"></i><i class="o2"></i><i class="o3"></i></div>
 <header class="topbar"><div class="topbar-inner">
 <span class="tb-brand" data-fr="🗓️ Mes RDV importants" data-en="🗓️ My Appointments">🗓️ Mes RDV importants</span>
@@ -391,6 +391,7 @@ window.setTheme = function(t){
   try { localStorage.setItem(THEME_KEY, t); } catch(e) {}
 };
 window.toggleTheme = function(){ setTheme(document.body.classList.contains("day") ? "night" : "day"); };
+document.getElementById("btn-theme-ico").textContent = document.body.classList.contains("day") ? "🌙" : "☀️";
 window.addEventListener("scroll", function(){
   var h = document.documentElement;
   var p = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;

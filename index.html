@@ -251,7 +251,7 @@ body.day .edge-badge { background: linear-gradient(145deg, #ffffff, #e9edff); }
 <meta name="theme-color" content="#05070f">
 <style id="theme-2026">
 /* ===== Thème 2026 — nuit futuriste ciel / violet (apparence uniquement) ===== */
-:root{color-scheme:dark}
+:root{color-scheme:dark}html:has(body.day){color-scheme:light}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
 body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:clip}
 ::selection{background:rgba(56,189,248,.35);color:#fff}
@@ -374,7 +374,7 @@ body.day .edge-badge{background:linear-gradient(145deg,#fff,#e4e9fd)}
 </style>
 </head>
 <body class="night">
-<script>try{if(localStorage.getItem("rdv-theme")==="day")document.body.className="day";}catch(e){}</script>
+<script>try{var t=localStorage.getItem("rdv-theme");if(t==="day"||(t!=="night"&&window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches))document.body.className="day";}catch(e){}</script>
 <div class="orbs" aria-hidden="true"><i class="o1"></i><i class="o2"></i><i class="o3"></i></div>
 <header class="topbar"><div class="topbar-inner">
 <span class="tb-brand" data-fr="🗓️ Mes RDV importants" data-en="🗓️ My Appointments">🗓️ Mes RDV importants</span>
@@ -411,6 +411,7 @@ window.setTheme = function(t){
   try { localStorage.setItem(THEME_KEY, t); } catch(e) {}
 };
 window.toggleTheme = function(){ setTheme(document.body.classList.contains("day") ? "night" : "day"); };
+document.getElementById("btn-theme-ico").textContent = document.body.classList.contains("day") ? "🌙" : "☀️";
 window.addEventListener("scroll", function(){
   var h = document.documentElement;
   var p = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
